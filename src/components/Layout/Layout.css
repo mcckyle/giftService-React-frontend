@@ -1,9 +1,9 @@
 /* Filename: src/components/Layout/Layout.css */
 
 .layout {
+	width: 100%;
 	max-width: 1040px;
-	margin: 0 auto;
-	padding: clamp(2.5rem, 6vw, 3.75rem) var(--space-md);
+	margin-inline: auto;
 }
 
 /* Header Wrapper Styles. */
@@ -12,51 +12,42 @@
 /* Section Navigation Styles. */
 .layout-nav {
 	display: flex;
-	gap: clamp(1.75rem, 4vw, 3rem);
 	align-items: center;
+	gap: clamp(1.5rem, 4vw, 2.75rem);
 	padding-bottom: var(--space-sm);
-	
-	border-bottom: 1px solid color-mix(in srgb, var(--color-text) 7%, transparent);
+	border-bottom: 1px solid var(--color-border);
 }
 
 /* Navigation Links Styles. */
 .layout-link {
 	position: relative;
-	font-size: 0.95rem;
-	font-weight: 500;
-	color: var(--color-text);
-	opacity: 0.55;
-	
 	padding-bottom: 0.35rem;
-	text-decoration: none;
+	color: var(--color-text-muted);
+	font-size: 0.9rem;
+	font-weight: 500;
 	
 	transition: color var(--transition-fast),
-	            opacity var(--transition-fast),
-				transform var(--transition-fast);
+	            opacity var(--transition-fast);
 }
-
-.layout-link:hover {
-	opacity: 0.9;
-	color: var(--color-primary);
-	transform: translateY(-1px);
-}
+.layout-link:hover { color: var(--color-primary); }
 
 /* Active Indicator Styles. */
 .layout-link::after {
 	content: "";
 	position: absolute;
+	right: 0;
+	bottom: -0.55rem;
 	left: 0;
-	bottom: -6px;
 	
-	width: 100%;
 	height: 2px;
-	background: currentColor;
+	border-radius: 2px;
+	background: var(--color-accent);
 	transform: scaleX(0);
-	transform-origin: left;
+	transform-origin: center;
 	
 	transition: transform var(--transition-fast);
 }
-.layout-link.active { opacity: 1; color: var(--color-primary); }
+.layout-link.active { color: var(--color-primary); font-weight: 600; }
 .layout-link.active::after { transform: scaleX(1); }
 
 /* Content Area Styles. */

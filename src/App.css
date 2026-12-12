@@ -3,15 +3,35 @@
 /* Page Wrapper for page width control. */
 .page-wrapper {
 	width: 100%;
-	max-width: 920px;
-	margin: var(--space-xl) auto;
-	padding: 0 var(--space-md);
+	max-width: 1040px;
+	margin-inline: auto;
+	padding: var(--space-xl) var(--space-md);
 }
 
 /* Simple Fallback Page (404, etc.) Styles. */
 .not-found {
-	margin-top: var(--space-xxl);
+	max-width: 520px;
+	margin: clamp(4rem, 12vh, 8rem) auto;
 	text-align: center;
-	font-size: 0.95rem;
-	opacity: 0.6;
+}
+.not-found-eyebrow {
+	display: block;
+	margin-bottom: var(--space-sm);
+	color: var(--color-accent);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.not-found h1 {
+	margin-bottom: var(--space-sm);
+	font-family: var(--font-display);
+	font-size: clamp(2rem, 5vw, 2.75rem);
+	font-weight: 600;
+	line-height: 1.15;
+}
+.not-found p { color: var(--color-text-muted); line-height: 1.65; }
+
+@media (max-width: 600px) {
+	.page-wrapper { padding-inline: var(--space-sm); }
 }

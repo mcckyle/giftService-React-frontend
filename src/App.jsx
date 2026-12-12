@@ -1,11 +1,14 @@
-//Filename: src/App.jsx
+//****************************************************************************************
+// Filename: App.jsx
+// Date: 5 December 2026
+// Author: Kyle McColgan
+// Description: This file contains the React App component for the GiftPlanner project.
+//****************************************************************************************
 
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-
 import Header from "./components/Header/Header.jsx";
 import PageContainer from "./components/Layout/PageContainer.jsx";
 import PrivateRoute from "./components/auth/PrivateRoute";
-
 import HomePage from "./pages/HomePage/HomePage.jsx";
 import Login from "./pages/Login/Login.jsx";
 import Register from "./pages/Register/Register.jsx";
@@ -43,8 +46,14 @@ export default function App() {
           {/* Fallback Route. */}
 		  <Route
 		    path="*"
-			element={<h2 className="not-found">Page not found</h2>}
-		  /> {/* Handle Undefined Routes. */}
+			element={
+				<section className="not-found">
+				  <span className="not-found-eyebrow">404 · Page not found</span>
+				  <h1>This page is not here.</h1>
+				  <p>The page you're looking for may have moved or no longer exists.</p>
+				</section>
+			}
+		  />
 		</Routes>
 	  </PageContainer>
   </Router>
