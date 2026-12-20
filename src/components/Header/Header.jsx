@@ -1,6 +1,12 @@
-// Filename: src/components/Header/Header.jsx
+//****************************************************************************************
+// Filename: Header.jsx
+// Date: 17 December 2026
+// Author: Kyle McColgan
+// Description: This file contains the Header component for the GiftPlanner project.
+//****************************************************************************************
+
 import { useEffect, useState, useContext, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { AuthContext } from '../../context/AuthContext';
 import "./Header.css";  // Import the CSS file here.
 
@@ -8,9 +14,11 @@ const Header = () => {
   const { user, logout } = useContext(AuthContext);
   const [menuOpen, setMenuOpen] = useState(false);
   const avatarRef = useRef(null);
+  const menuButtonRef = useRef(null);
   const navigate = useNavigate();
   
   async function handleLogout(){
+	  setMenuOpen(false);
 	  await logout(); //Call global logout logic.
 	  //Redirect AFTER logout state is fully cleared.
 	  navigate("/login", { replace: true }); 
@@ -18,63 +26,103 @@ const Header = () => {
   
   //Close dropdown menu on outside click listener.
   useEffect(() => {
-	  function handleClickOutside(e){
-		  if ( (avatarRef.current) && ( ! avatarRef.current.contains(e.target)) )
+	  if (!menuOpen)
+	  {
+		  return;
+	  }
+	  function handlePointerDown(event){
+		  if ((avatarRef.current) && (!avatarRef.current.contains(event.target)))
 		  {
 			  setMenuOpen(false);
 		  }
 	  }
-	  
-	  if (menuOpen)
-	  {
-		  document.addEventListener("mousedown", handleClickOutside);
+	  function handleKeyDown(event){
+		  if (event.key === "Escape")
+		  {
+			  setMenuOpen(false);
+			  menuButtonRef.current?.focus();
+		  }
 	  }
-	  return () => document.removeEventListener("mousedown", handleClickOutside);
+	  document.addEventListener("pointerdown", handlePointerDown);
+	  document.addEventListener("keydown", handleKeyDown);
+	  return () => {
+		  document.removeEventListener("pointerdown", handlePointerDown);
+		  document.removeEventListener("keydown", handleKeyDown);
+	  };
   }, [menuOpen]);
+  
+  function closeMenu()
+  {
+	  setMenuOpen(false);
+  }
   
   return (
 	  <header className="header">
 		<div className="header-inner">
 		
 		  {/* Left Logo. */}
-		  <Link to="/" className="logo">
+		  <Link to="/" className="logo" aria-label="Gift Planner home">
 		    Gift Planner
 		  </Link>
 		
 		  {/* Primary Navigation. */}
 		  <nav className="nav" aria-label="Primary navigation">
-		    <Link to="/" className="nav-item">Home</Link>
-		    <Link to="/dashboard" className="nav-item">Dashboard</Link>
+		    <NavLink
+			  to="/"
+			  end
+			  className={({ isActive }) =>
+			    `nav-item${isActive ? " active" : ""}`
+			  }
+			>
+			  Home
+			</NavLink>
+		    <NavLink
+			  to="/dashboard"
+			  className={({ isActive }) =>
+			    `nav-item${isActive ? " active" : ""}`
+			  }
+			>
+			  Dashboard
+			</NavLink>
 		  </nav>
 		
 		  {/* Right Side: Auth / User Avatar. */}
 		  <div className="header-actions">
-		  {user ? (
-		    <div
-			  className="avatar-wrapper"
-			  ref={avatarRef}
-			  tabIndex={0}
+		    {user ? (
+		    <div className="avatar-wrapper" ref={avatarRef}>
+		    <button
+			  ref={menuButtonRef}
+			  className="avatar-button"
+			  type="button"
+			  aria-label="Open account menu"
 			  aria-haspopup="menu"
 			  aria-expanded={menuOpen}
-		      onClick={() => setMenuOpen((o) => ! o)}
-			  onKeyDown={(e) => e.key === "Escape" && setMenuOpen(false)}
+			  aria-controls="account-menu"
+		      onClick={() => setMenuOpen((open) => ! open)}
 			>
-			  <div className="avatar" aria-hidden>
+			  <span className="avatar" aria-hidden="true">
 			    {user.username?.charAt(0).toUpperCase() || "?"}
-			  </div>
-			  
-			  <div className={`menu ${menuOpen ? "open" : ""}`} role="menu">
-			    <Link to="/profile" className="menu-item" onClick={() => setMenuOpen(false)}>
+			  </span>
+			</button>
+			{menuOpen && (
+			  <div
+			    className="menu open"
+				id="account-menu"
+				role="menu"
+				aria-label="Account menu"
+			  >
+			    <Link to="/profile" className="menu-item" role="menuitem" onClick={closeMenu}>
 				  Profile
 				</Link>
-				<Link to="/settings" className="menu-item" onClick={() => setMenuOpen(false)}>
+				<Link to="/settings" className="menu-item" role="menuitem" onClick={closeMenu}>
 				  Settings
 				</Link>
 				<div className="menu-divider" />
-				<button className="menu-item danger" onClick={handleLogout}>
+				<button className="menu-item danger" type="button" role="menuitem" onClick={handleLogout}>
 				  Log out
 				</button>
 			  </div>
+		      )}
 			</div>
 		) : (
 		  <div className="auth-links">
