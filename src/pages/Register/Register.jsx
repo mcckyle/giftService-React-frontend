@@ -1,105 +1,201 @@
-//Filename: src/pages/Register/Register.jsx
+//****************************************************************************************
+// Filename: Register.jsx
+// Date: 19 December 2026
+// Author: Kyle McColgan
+// Description: This file contains the Register component for the GiftPlanner project.
+//****************************************************************************************
 
 import { useContext, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useNavigate, Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { registerUser } from "../../services/AuthService";
 import { AuthContext } from "../../context/AuthContext";
 import "../Auth/Auth.css";
 
-const Register = () => {
-    const { register, handleSubmit, formState: { errors } } = useForm();
+export default function Register() {
+    const { register, handleSubmit, getValues, formState: { errors } } = useForm();
     const navigate = useNavigate();
     const { setAccessToken, setUser } = useContext(AuthContext);
 	const [errorMessage, setErrorMessage] = useState("");
+	const [isSubmitting, setIsSubmitting] = useState(false);
 	
 	async function onSubmit(data) {
 		setErrorMessage("");
+		setIsSubmitting(true);
 		
-		//Password Match Check.
-		if (data.password !== data.confirmPassword)
-		{
-			setErrorMessage("Passwords do not match!");
-			return;
-		}
-        
-        try
+		try
         {
-			const response = await registerUser(data);
+			const { confirmPassword, ...accountDetails } = data;
+			const response = await registerUser({
+				username: data.username.trim(),
+				email: data.email.trim(),
+				password: data.password,
+			});
 			
 			setAccessToken(response.accessToken);
 			setUser({ username: response.username, email: response.email });
 			
-			navigate("/dashboard");
+			navigate("/dashboard", { replace: true });
         }
         catch
         {
-            setErrorMessage("Unable to create account. Please try again.");
+            setErrorMessage("Unable to create your account! Please try again.");
         }
+		finally
+		{
+			setIsSubmitting(false);
+		}
     };
 
     return (
       <div className="auth-container">
-	    <form className="auth-card" onSubmit={handleSubmit(onSubmit)}>
+	    <form className="auth-card" onSubmit={handleSubmit(onSubmit)} noValidate>
 		  <header className="auth-header">
+		    <p className="auth-eyebrow">Gift Planner</p>
 		    <h1>Create Account</h1>
 			<p>Plan gifts simply and thoughtfully.</p>
 		  </header>
 		  
-		  {errorMessage && <p className="auth-error">{errorMessage}</p>}
+		  {errorMessage && <p className="auth-error" role="alert">{errorMessage}</p>}
 		  
 		  {/* Username Field. */}
 		  <div className="auth-fields">
+		    <div className="auth-field">
+			<label htmlFor="register-username">Username</label>
 		    <input
+			  id="register-username"
 		      className="auth-input"
-			  placeholder="Username"
+			  type="text"
 			  autoComplete="username"
-			  {...register("username", { required: true })}
+			  aria-invalid={Boolean(errors.username)}
+			  aria-describedby={
+				  errors.username
+				    ? "register-username-error"
+					: undefined
+			  }
+			  {...register("username", {
+				  required: "Enter a username.",
+				  validate: (value) =>
+				    Boolean(value.trim()) ||
+					"Enter a username."
+			  })}
 		    />
-		    {errors.username && <span className="input-error">Required</span>}
-		  
-		    {/* Email Field. */}
-		    <input
-		      className="auth-input"
-			  type="email"
-			  placeholder="Email"
-			  autoComplete="email"
-			  {...register("email", { required: true })}
-		    />
-			{errors.email && <span className="input-error">Required</span>}
-		  
-		    {/* Password Field. */}
-		    <input
-		      className="auth-input"
-			  type="password"
-			  placeholder="Password"
-			  autoComplete="new-password"
-			  {...register("password", { required: true })}
-		    />
-		    {errors.password && <span className="input-error">Required</span>}
-		  
-		    {/* Confirm Password Field. */}
-		    <input
-		      className="auth-input"
-			  type="password"
-			  placeholder="Confirm Password"
-			  autoComplete="new-password"
-			  {...register("confirmPassword", { required: true })}
-		    />
-		    {errors.confirmPassword && <span className="input-error">Required</span>}
+		    {errors.username && (
+			  <p
+			    className="input-error"
+				id="register-username-error"
+			  >
+			    {errors.username.message}
+			  </p>
+			)}
 		  </div>
 		  
+		    {/* Email Field. */}
+			<div className="auth-field">
+			  <label htmlFor="register-email">Email address</label>
+		    <input
+			  id="register-email"
+		      className="auth-input"
+			  type="email"
+			  autoComplete="email"
+			  aria-invalid={Boolean(errors.email)}
+			  aria-describedby={
+				  errors.email
+				    ? "register-email-error"
+					: undefined
+			  }
+			  {...register("email", {
+				  required: "Enter your email address.",
+				  pattern: {
+					  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+					  message: "Enter a valid email address.",
+				  },
+			  })}
+		    />
+		    {errors.email && (
+			  <p
+			    className="input-error"
+				id="register-email-error"
+			  >
+			    {errors.email.message}
+			  </p>
+			)}
+		  </div>
+		  
+		    {/* Password Field. */}
+			<div className="auth-field">
+			  <label htmlFor="register-password">Password</label>
+		    <input
+			  id="register-password"
+		      className="auth-input"
+			  type="password"
+			  autoComplete="new-password"
+			  aria-invalid={Boolean(errors.password)}
+			  aria-describedby={
+				  errors.password
+				    ? "register-password-error"
+					: undefined
+			  }
+			  {...register("password", {
+				  required: "Enter a password.",
+			  })}
+		    />
+		    {errors.password && (
+			  <p
+			    className="input-error"
+				id="register-password-error"
+			  >
+			    {errors.password.message}
+			  </p>
+			)}
+		  </div>
+		  
+		    {/* Confirm Password Field. */}
+			<div className="auth-field">
+			<label htmlFor="register-confirm-password">Confirm password</label>
+		    <input
+			  id="register-confirm-password"
+		      className="auth-input"
+			  type="password"
+			  autoComplete="new-password"
+			  aria-invalid={Boolean(errors.confirmPassword)}
+			  aria-describedby={
+				  errors.confirmPassword
+				    ? "register-confirm-password-error"
+					: undefined
+			  }
+			  {...register("confirmPassword", {
+				  required: "Confirm your password.",
+				  validate: (value) =>
+				    value === getValues("password") ||
+					"Passwords do not match."
+			  })}
+		    />
+		    {errors.confirmPassword && (
+			  <p
+			    className="input-error"
+				id="register-confirm-password-error"
+			  >
+			    {errors.confirmPassword.message}
+			  </p>
+			)}
+		  </div>
+		</div>
+		  
 		  {/* Submit Button. */}
-		  <button className="auth-button" type="submit">
-		    Create account
+		  <button
+		    className="auth-button"
+			type="submit"
+			disabled={isSubmitting}
+		  >
+		    {isSubmitting ? "Creating account…" : "Create account"}
 		  </button>
 		  
 		  <p className="auth-footer">
-		    Already have an account? <Link to="/login">Sign in</Link>
+		    Already have an account?{" "}
+			  <Link to="/login">Sign in</Link>
 		  </p>
 		</form>
 	  </div>
 	);
 };
-
-export default Register;
