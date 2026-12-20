@@ -1,5 +1,10 @@
 /* Filename: src/components/AddGift/AddGift.css */
 
+.add-gift-wrapper {
+	width: 100%;
+	max-width: 440px;
+}
+
 /* Form Wrapper Styles. */
 .add-gift {
 	display: flex;
@@ -7,62 +12,64 @@
 	gap: var(--space-sm);
 	
 	width: 100%;
-	max-width: 440px;
+	padding: 0.55rem 0.6rem 0.55rem 0.85rem;
 	
-	padding: 0.55rem 0.65rem;
+	border: 1px solid var(--color-border);
 	border-radius: var(--radius);
 	
 	background: var(--color-surface);
-	border: 1px solid rgba(0, 0, 0, 0.06);
 	box-shadow: var(--shadow-sm);
 	
 	transition: border-color var(--transition-fast),
-	            box-shadow var(--transition-fast),
-	            transform var(--transition-fast);
+	            box-shadow var(--transition-fast);
 }
 
 .add-gift:focus-within {
 	border-color: var(--color-primary);
-	box-shadow: var(--shadow-md);
-	transform: translateY(-1px);
+	box-shadow: 0 0 0 3px rgba(23, 71, 53, 0.12);
 }
 
 .add-gift-input {
 	flex: 1;
-	border: none;
+	min-width: 0;
+	padding: 0.5rem 0;
+	border: 0;
+	outline: 0;
 	background: transparent;
-	outline: none;
-	
-	padding: 0.4rem 0.35rem;
-	
-	font-size: var(--font-base);
 	color: var(--color-text);
+	font: inherit;
+	font-size: 0.9rem;
 }
-
-.add-gift-input::placeholder { opacity: 0.55; }
+.add-gift-input::placeholder { color: var(--color-text-muted); opacity: 0.75; }
 
 .add-gift-button {
-	padding: 0.45rem 0.85rem;
-	border-radius: calc(var(--radius) - 2px);
-	
-	font-size: 0.85rem;
+	flex-shrink: 0;
+	padding: 0.65rem 0.9rem;
+	border: 1px solid var(--color-primary);
+	border-radius: var(--radius-sm);
+	background: var(--color-primary);
+	color: #fff;
+	font-size: 0.82rem;
 	font-weight: 600;
 	white-space: nowrap;
 	
-	background: var(--color-primary);
-	color: #fff;
-	
 	transition: background var(--transition-fast),
-	            transform var(--transition-fast),
-				box-shadow var(--transition-fast),
+	            border-color var(--transition-fast),
 				opacity var(--transition-fast);
 }
 
 .add-gift-button:hover:not(:disabled) {
+	border-color: var(--color-primary-dark);
 	background: var(--color-primary-dark);
-	transform: translateY(-1px);
-	box-shadow: var(--shadow-sm);
+}
+.add-gift-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.add-gift-error {
+	margin-top: var(--space-xs);
+	color: var(--color-danger);
+	font-size: 0.82rem;
+	line-height: 1.5;
 }
 
-.add-gift-button:active:not(:disabled) { transform: translateY(0); box-shadow: none; }
-.add-gift-button:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+@media (max-width: 420px) {
+	.add-gift-button { padding-inline: 0.7rem; }
+}
