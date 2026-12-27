@@ -3,22 +3,22 @@
 .add-person {
 	display: flex;
 	align-items: center;
-	gap: var(--space-sm);
+	gap: 0.65rem;
 	
 	width: 100%;
-	padding: 0.55rem 0.6rem 0.55rem 0.85rem;
-	border-radius: var(--radius);
+	min-height: 58px;
+	padding: 0.4rem 0.45rem 0.4rem 1rem;
 	
-	background: var(--color-surface);
 	border: 1px solid var(--color-border);
-	box-shadow: var(--shadow-sm);
+	border-radius: var(--radius);
+	background: var(--color-surface);
 	
 	transition: border-color var(--transition-fast),
 	            box-shadow var(--transition-fast);
 }
 .add-person:focus-within {
 	border-color: var(--color-primary);
-	box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 14%, transparent);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 13%, transparent);
 }
 
 .add-person-input {
@@ -26,45 +26,55 @@
 	min-width: 0;
 	padding: 0.5rem 0;
 	border: 0;
-	outline: 0;
+	outline: none;
 	background: transparent;
 	color: var(--color-text);
 	font: inherit;
-	font-size: 0.9rem;
+	font-size: 0.88rem;
 }
-
-.add-person-input::placeholder { color: var(--color-text-muted); opacity: 0.75; }
+.add-person-input::placeholder { color: var(--color-text-muted); opacity: 0.8; }
 
 .add-person-button {
+	display: inline-flex;
 	flex-shrink: 0;
-	padding: 0.65rem 0.9rem;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	
+	min-height: 42px;
+	padding: 0.6rem 0.85rem;
 	border: 1px solid var(--color-primary);
 	border-radius: var(--radius-sm);
-	
-	font-size: 0.82rem;
-	font-weight: 600;
-	white-space: nowrap;
 	
 	background: var(--color-primary);
 	color: #fff;
 	
-	transition: background var(--transition-fast),
+	font-family: inherit;
+	font-size: 0.8rem;
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: pointer;
+	
+	transition: background-color var(--transition-fast),
 	            border-color var(--transition-fast),
 				opacity var(--transition-fast);
 }
-
+.add-person-button span { font-size: 1.1rem; font-weight: 400; line-height: 1; }
 .add-person-button:hover:not(:disabled) {
 	border-color: var(--color-primary-dark);
 	background: var(--color-primary-dark);
+	transform: none;
+	box-shadow: none;
 }
 .add-person-button:disabled {
 	opacity: 0.5;
 	cursor: not-allowed;
 }
 .add-person-error {
-	margin-top: var(--space-xs);
+	margin-top: 0.6rem;
+	padding-inline: 0.25rem;
 	color: var(--color-danger);
-	font-size: 0.82rem;
+	font-size: 0.8rem;
 	line-height: 1.5;
 }
 .visually-hidden {
@@ -78,7 +88,11 @@
 	border: 0;
 }
 
+@media (prefers-reduced-motion: reduce) {
+	.add-person, .add-person-button { transition: none; }
+}
+
 @media (max-width: 420px) {
-	.add-person { align-items: stretch; }
+	.add-person { padding-left: 0.8rem; }
 	.add-person-button { padding-inline: 0.7rem; }
 }

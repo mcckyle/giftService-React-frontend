@@ -1,6 +1,6 @@
 //****************************************************************************************
 // Filename: AddPerson.jsx
-// Date: 11 December 2026
+// Date: 26 December 2026
 // Author: Kyle McColgan
 // Description: This file contains the AddPerson component for the GiftPlanner project.
 //****************************************************************************************
@@ -44,19 +44,15 @@ export default function AddPerson({ onAdded }) {
 	
 	return (
 	<div className="add-person-wrapper">
-	  <form
-	    className="add-person"
-	    onSubmit={submit}
-	    aria-label="Add a gift recipient"
-	  >
+	  <form className="add-person" onSubmit={submit}>
 	    <label className="visually-hidden" htmlFor="add-person-name">
-		  Person's name
+		  Recipient's name
 		</label>
 	    <input
 		  id="add-person-name"
 		  className="add-person-input"
 		  type="text"
-		  placeholder="Add someone..."
+		  placeholder="Add someone special..."
 		  value={name}
 		  onChange={(event) => {
 			  setName(event.target.value);
@@ -72,11 +68,15 @@ export default function AddPerson({ onAdded }) {
 		  type="submit"
 		  disabled={((!name.trim()) || (saving))}
 		>
-		  {saving ? "Adding..." : "Add Person"}
+		  {saving ? "Adding..." : "Add person"}
 		</button>
 	  </form>
 	  {error && (
-	    <p className="add-person-error" role="alert">
+	    <p
+		  className="add-person-error"
+		  id="add-person-error"
+		  role="alert"
+		>
 		  {error}
 		</p>
       )}

@@ -1,11 +1,11 @@
 //****************************************************************************************
 // Filename: Dashboard.jsx
-// Date: 5 December 2026
+// Date: 26 December 2026
 // Author: Kyle McColgan
 // Description: This file contains the Dashboard component for the GiftPlanner project.
 //****************************************************************************************
 
-import { useEffect, useState, useContext, useCallback } from "react";
+import { useEffect, useState, useContext } from "react";
 import Layout from "../../components/Layout/Layout.jsx";
 import PersonCard from "../../components/PersonCard/PersonCard.jsx";
 import AddPerson from "../../components/AddPerson/AddPerson.jsx";
@@ -19,31 +19,14 @@ export default function Dashboard() {
 	const [people, setPeople] = useState([]);
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState("");
+	const [reloadKey, setReloadKey] = useState(0);
 	
-	const loadPeople = useCallback(async () => {
-		setLoading(true);
-		setError("");
-		
-		try
-		{
-			const data = await getPeople(accessToken);
-			setPeople(data || []);
-		}
-		catch
-		{
-			setError("Your people could not be loaded. Please try again.");
-		}
-		finally
-		{
-			setLoading(false);
-		}
-	}, [accessToken]);
-	
+	//Load recipients.
 	useEffect(() =>
 	{
 		let active = true;
 		
-		async function fetchPeople() {
+		async function loadPeople() {
 			setLoading(true);
 			setError("");
 			try
@@ -56,7 +39,7 @@ export default function Dashboard() {
 			catch
 			{
 				if (active) {
-					setError("Your people could not be loaded. Please try again.");
+					setError("Your people could not be loaded! Please try again.");
 				}
 			}
 			finally
@@ -66,16 +49,19 @@ export default function Dashboard() {
 				}
 			}
 		}
-		fetchPeople();
+		loadPeople();
 		return () => {
 			active = false;
 		};
-	}, [accessToken]);
+	}, [accessToken, reloadKey]);
 	
+	//Add recipient to the existing collection.
 	function handleAdded(person) {
 		setPeople((current) => [...current, person]);
+		setError("");
 	}
 	
+	//Delete recipient.
 	async function handleDeletePerson(id) {
 		try
 		{
@@ -84,7 +70,7 @@ export default function Dashboard() {
 		}
 		catch
 		{
-			setError("That person could not be deleted. Please try again.");
+			setError("That person could not be deleted! Please try again.");
 		}
 	}
 	
@@ -92,40 +78,60 @@ export default function Dashboard() {
 	
 	return (
 	  <Layout>
+	    <section className="dashboard" aria-labelledby="dashboard-title">
 	    <header className="dashboard-header">
 		  <div className="dashboard-heading">
-		    <span className="dashboard-eyebrow">Your Gift Planner</span>
-		    <h1 className="dashboard-title">Your People</h1>
-			<p className="dashboard-subtitle">
-			  Keep the people who matter most close to every thoughtful gift.
+		    <h1 className="dashboard-title" id="dashboard-title">Your people</h1>
+			<p className="dashboard-description">
+			  Keep the people you care about and their gift ideas
+			  together in one place.
 			</p>
 		  </div>
 		  
 		  <AddPerson onAdded={handleAdded} />
 		</header>
 		
-		{error && (
-		  <section className="dashboard-message dashboard-error" role="alert">
-		    <p>{error}</p>
-			<button type="button" onClick={loadPeople}>Try Again</button>
-		  </section>
-        )}
 		{loading && (
 		  <div className="dashboard-loading" role="status" aria-live="polite">
 		    <span className="dashboard-spinner" aria-hidden="true" />
 			<p>Gathering your people...</p>
 		  </div>
         )}
+		{error && (
+		  <section className="dashboard-message" role="alert">
+		    <p>{error}</p>
+			<button
+			  type="button"
+			  className="dashboard-retry"
+			  onClick={() => setReloadKey((key) => key + 1)}
+			>
+			  Try again
+			</button>
+		  </section>
+        )}
 		{isEmpty && (
 		  <section className="dashboard-empty">
-		    <span className="empty-icon" aria-hidden="true">✦</span>
-		    <h2>A thoughtful list starts here.</h2>
-			<p>Add someone to begin collecting gift ideas and moments worth remembering.</p>
+		    <div className="empty-mark" aria-hidden="true">
+			  <span>+</span>
+			</div>
+		    <h2>Start with someone special.</h2>
+			<p>
+			  Add a person above to begin collecting gift ideas
+			  and remembering the little things.
+			</p>
 		  </section>
         )}
 	   {!loading && !error && people.length > 0 && (
 		  <section className="people-section" aria-label="Your gift recipients">
-		    <div className="people-list">
+		    <div className="people-heading">
+			  <h2>Gift recipients</h2>
+			  <span className="people-count">
+			    {people.length}
+				{" "}
+				{people.length === 1 ? "person" : "people"}
+			  </span>
+			</div>
+			<div className="people-list">
 			  {people.map((person) => (
 			    <PersonCard
 				  key={person.id}
@@ -136,6 +142,7 @@ export default function Dashboard() {
 		  </div>
 		</section>
 	   )}
+	   </section>
 	  </Layout>
 	);
 }

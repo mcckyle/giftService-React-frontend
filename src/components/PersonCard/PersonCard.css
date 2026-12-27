@@ -3,46 +3,46 @@
 .person-card {
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-lg);
-	min-width: 0;
+	justify-content: space-between;
+	gap: 2rem;
 	
-	padding: var(--space-lg);
+	min-width: 0;
+	min-height: 190px;
+	padding: 1.5rem;
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius-lg);
-	
 	background: var(--color-surface);
-	box-shadow: var(--shadow-sm);
 	
 	transition: border-color var(--transition-fast),
-                box-shadow var(--transition-fast),
-	            transform var(--transition-fast);
-}
-
-.person-card:hover {
-	border-color: var(--color-accent);
-	box-shadow: var(--shadow-md);
-	transform: translateY(-2px);
+                background-color var(--transition-fast);
 }
 
 .person-card-header {
 	display: flex;
-	flex-direction: column;
-	gap: var(--space-xs);
+	align-items: center;
+	gap: 1rem;
 }
 
-.person-eyebrow {
-	color: var(--color-text-muted);
-	font-size: 0.68rem;
-	font-weight: 700;
-	letter-spacing: 0.13em;
-	text-transform: uppercase;
+.person-avatar {
+	display: grid;
+	place-items: center;
+	flex: 0 0 44px;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: var(--color-selection);
+	color: var(--color-selection-text);
+	font-size: 1rem;
+	font-weight: 600;
 }
 
 .person-name {
+	min-width: 0;
 	color: var(--color-text);
 	font-family: var(--font-display);
-	font-size: 1.5rem;
+	font-size: 1.55rem;
 	font-weight: 600;
+	letter-spacing: -0.02em;
 	line-height: 1.2;
 	overflow-wrap: anywhere;
 }
@@ -50,22 +50,25 @@
 .person-actions {
 	display: flex;
 	align-items: center;
+	justify-content: space-between;
 	flex-wrap: wrap;
-	gap: var(--space-md);
-	margin-top: auto;
+	gap: 1rem;
 }
 
 .person-link {
-	font-size: 0.85rem;
-	font-weight: 600;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	padding: 0;
+	border: 0;
+	border-radius: 3px;
 	
 	background: transparent;
-	border: 0;
-	padding: 0;
-	
 	color: var(--color-text-muted);
+	
 	font-family: inherit;
-	font-size: 0.84rem;
+	font-size: 0.82rem;
 	font-weight: 600;
 	line-height: 1.5;
 	text-decoration: none;
@@ -74,25 +77,26 @@
 	transition: color var(--transition-fast),
 	            opacity var(--transition-fast);
 }
+.person-link.primary { color: var(--color-primary); }
+.person-link.primary span { transition: transform var(--transition-fast); }
 
-.person-link:hover {
-	color: var(--color-text);
-}
-
-.person-link.primary {
-	color: var(--color-primary);
-}
-.person-link.primary:hover { color: var(--color-primary-dark); }
+.person-secondary-actions { display: flex; align-items: center; gap: 1rem; }
 .person-link.subtle { color: var(--color-text-muted); }
-.person-link.subtle:hover { color: var(--color-text); }
-.person-link.danger { color: var(--color-danger); opacity: 0.8; }
+.person-link.danger { color: var(--color-danger); opacity: 0.85; }
+
+.person-link:hover { color: var(--color-text); }
+.person-link.primary:hover { color: var(--color-primary-dark); }
 .person-link.danger:hover { color: var(--color-danger-hover); opacity: 1; }
 .person-link:focus-visible {
-	border-radius: 2px;
 	outline: 2px solid var(--color-accent);
 	outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.person-card, .person-link { transition: none; }
+	.person-card, .person-link, .person-link.primary span { transition: none; }
+}
+
+@media (hover:hover) and (pointer:fine) {
+	.person-card:hover { border-color: var(--color-accent); }
+	.person-link.primary:hover span { transform: translateX(3px); }
 }
