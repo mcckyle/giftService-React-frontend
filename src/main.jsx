@@ -9,9 +9,6 @@ import React from "react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { AuthProvider } from './context/AuthContext';
-
-import "./styles/theme.css";
-import "./styles/global.css";
 import "./index.css";
 
 import App from "./App.jsx";
