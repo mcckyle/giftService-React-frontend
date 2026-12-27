@@ -7,36 +7,37 @@
 }
 
 /* Header Wrapper Styles. */
-.layout-header { margin-bottom: clamp(var(--space-xl), 5vw, var(--space-xxl)); }
+.layout-header { margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
 
 /* Section Navigation Styles. */
 .layout-nav {
 	display: flex;
 	align-items: center;
-	gap: clamp(1.5rem, 4vw, 2.75rem);
-	padding-bottom: var(--space-sm);
+	gap: clamp(1.5rem, 4vw, 2.5rem);
 	border-bottom: 1px solid var(--color-border);
 }
 
 /* Navigation Links Styles. */
 .layout-link {
 	position: relative;
-	padding-bottom: 0.35rem;
+	padding: 0 0 0.85rem;
 	color: var(--color-text-muted);
-	font-size: 0.9rem;
+	font-size: 0.88rem;
 	font-weight: 500;
+	text-decoration: none;
 	
-	transition: color var(--transition-fast),
-	            opacity var(--transition-fast);
+	transition: color var(--transition-fast);
 }
-.layout-link:hover { color: var(--color-primary); }
+.layout-link:hover,
+.layout-link.active { color: var(--color-primary); }
+.layout-link.active { font-weight: 600; }
 
 /* Active Indicator Styles. */
 .layout-link::after {
 	content: "";
 	position: absolute;
 	right: 0;
-	bottom: -0.55rem;
+	bottom: -1px;
 	left: 0;
 	
 	height: 2px;
@@ -47,12 +48,8 @@
 	
 	transition: transform var(--transition-fast);
 }
-.layout-link.active { color: var(--color-primary); font-weight: 600; }
 .layout-link.active::after { transform: scaleX(1); }
 
-/* Content Area Styles. */
-.layout-content {
-	display: flex;
-	flex-direction: column;
-	gap: clamp(var(--space-lg), 4vw, var(--space-xxl));
+@media (prefers-reduced-motion: reduce) {
+	.layout-link, .layout-link::after { transition: none; }
 }

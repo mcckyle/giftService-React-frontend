@@ -6,30 +6,35 @@
   top: 0;
   z-index: 1000;
   border-bottom: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
-  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 /* Inner Layout Styles. */
 .header-inner {
-	display: flex;
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
 	align-items: center;
-	justify-content: space-between;
-	gap: var(--space-md);
-	max-width: 1280px;
+	gap: var(--space-lg);
+	
+	width: 100%;
+	max-width: 1520px;
+	min-height: 76px;
 	margin-inline: auto;
-	padding: 0.85rem 1.5rem;
+	padding-inline: clamp(1.25rem, 5vw, 3.5rem);
 }
 
 /* Logo Text Styles. */
 .logo {
-	flex-shrink: 0;
+	justify-self: start;
 	color: var(--color-primary);
 	font-family: var(--font-display);
-	font-size: 1.65rem;
+	font-size: 1.85rem;
 	font-weight: 700;
-	letter-spacing: -0.02em;
-	text-decoration: none;
+	letter-spacing: -0.035em;
+	line-height: 1;
+	white-space: nowrap;
 	
 	transition: color var(--transition-fast);
 }
@@ -39,16 +44,22 @@
 .nav {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  justify-content: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  height: 100%;
 }
 
 .nav-item {
   position: relative;
-  padding: 0.4rem 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  
+  min-height: 76px;
   color: var(--color-text-muted);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 500;
-  text-decoration: none;
+  white-space: nowrap;
   
   transition: color var(--transition-fast);
 }
@@ -59,9 +70,9 @@
 	content: "";
 	position: absolute;
 	right: 0;
-	bottom: -0.85rem;
+	bottom: 0;
 	left: 0;
-	height: 2px;
+	height: 3px;
 	background: var(--color-accent);
 }
 
@@ -69,7 +80,8 @@
 .header-actions {
 	display: flex;
 	align-items: center;
-	justify-content: center;
+	justify-content: flex-end;
+	min-width: 0;
 }
 
 /* Auth Links Styles. */
@@ -80,56 +92,51 @@
 }
 
 .auth-link {
-	padding: 0.55rem 0.9rem;
-	border: 1px solid transparent;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	
+	min-height: 40px;
+	padding-inline: 0.9rem;
+	
 	border-radius: var(--radius-sm);
 	color: var(--color-text);
 	font-size: 0.85rem;
 	font-weight: 600;
-	text-decoration: none;
+	white-space: nowrap;
 	
-	transition: background var(--transition-fast),
-                border-color var(--transition-fast),
+	transition: background-color var(--transition-fast),
 				color var(--transition-fast);
 }
 .auth-link:hover { background: var(--color-surface-subtle); }
 
 .auth-link.primary {
 	background: var(--color-primary);
-	border-color: var(--color-primary);
 	color: #fff;
 }
-.auth-link.primary:hover { background: var(--color-primary-dark); border-color: var(--color-primary-dark); }
+.auth-link.primary:hover { background: var(--color-primary-dark); }
 
 /* Avatar Styles. */
 .avatar-wrapper { position: relative; }
 .avatar-button {
 	display: grid;
 	place-items: center;
-	width: 42px;
-	height: 42px;
-	padding: 0;
+	width: 44px;
+	height: 44px;
+	padding: 3px;
 	border: 1px solid var(--color-border);
 	border-radius: 50%;
 	background: var(--color-surface);
-	cursor: pointer;
 	
-	transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+	transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
-.avatar-button:hover {
-	border-color: var(--color-accent);
-	transform: translateY(-1px);
-}
-.avatar-button:focus-visible
-{
-	outline: 2px solid var(--color-accent);
-	outline-offset: 3px;
-}
+.avatar-button:hover { border-color: var(--color-accent); }
+.avatar-button[aria-expanded="true"] { border-color: var(--color-accent); }
 .avatar {
 	display: grid;
 	place-items: center;
-	width: 34px;
-	height: 34px;
+	width: 100%;
+	height: 100%;
 	border-radius: 50%;
 	background: var(--color-primary);
 	color: #fff;
@@ -138,58 +145,56 @@
 }
 
 /* Avatar Dropdown Menu Styles. */
-.menu {
+.account-menu {
 	position: absolute;
 	top: calc(100% + 12px);
 	right: 0;
 	z-index: 1010;
 	display: flex;
 	flex-direction: column;
-	min-width: 190px;
+	gap: 2px;
+	width: 200px;
 	padding: 0.4rem;
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius);
 	background: var(--color-surface);
 	box-shadow: var(--shadow-lg);
 	
-	animation: menu-enter 0.16s ease-out;
+	animation: menu-enter 160ms ease-out both;
 }
 
 /* Menu Items Styles. */
 .menu-item {
-	display: block;
+	display: flex;
+	align-items: center;
 	width: 100%;
-	padding: 0.7rem 0.75rem;
-	border: 0;
+	padding: 0.65rem 0.75rem;
+	
 	border-radius: var(--radius-sm);
 	background: transparent;
 	color: var(--color-text);
-	font: inherit;
+	
 	font-size: 0.88rem;
+	font-weight: 500;
 	text-align: left;
 	text-decoration: none;
 	cursor: pointer;
 	
-	transition: background var(--transition-fast), color var(--transition-fast);
+	transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 .menu-item:hover { background: var(--color-surface-subtle); }
 .menu-item.danger { color: var(--color-danger); }
 .menu-item.danger:hover { background: var(--color-surface-subtle); color: var(--color-danger-hover); }
 
-.menu-item:focus-visible {
-	outline: 2px solid var(--color-accent);
-	outline-offset: -2px;
-}
-
 /* Divider Inside the Avatar Dropdown Styles. */
 .menu-divider {
 	height: 1px;
-	margin: 0.35rem 0;
+	margin-block: 0.3rem;
 	background: var(--color-border);
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.menu { animation: none; }
+	.account-menu { animation: none; }
 }
 
 @keyframes menu-enter {
@@ -198,13 +203,20 @@
 }
 
 /* Header Media Query Styles. */
-@media (max-width: 768px)
+@media (max-width: 600px)
 {
-	.nav { display: none; }
+	.header-inner { min-height: 68px; gap: 0.75rem; padding-inline: 1rem; }
+	.logo { font-size: 1.55rem; }
+	.nav { gap: 0.9rem; }
+	.nav-item { min-height: 68px; font-size: 0.8rem; }
+	.avatar-button { width: 40px; height: 40px; }
+	.auth-links { gap: 0.35rem; }
+	.auth-link { min-height: 38px; padding-inline: 0.6rem; font-size: 0.78rem; }
 }
-@media (max-width: 420px)
+@media (max-width: 380px)
 {
-	.header-inner { padding-inline: var(--space-md); }
-	.logo { font-size: 1.4rem; }
-	.auth-link { padding-inline: 0.65rem; }
+	.header-inner { gap: 0.5rem; padding-inline: 0.75rem; }
+	.logo { font-size: 1.35rem; }
+	.nav { gap: 0.65rem; }
+	.nav-item { font-size: 0.75rem; }
 }

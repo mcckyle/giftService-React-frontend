@@ -1,6 +1,6 @@
 //****************************************************************************************
 // Filename: App.jsx
-// Date: 5 December 2026
+// Date: 26 December 2026
 // Author: Kyle McColgan
 // Description: This file contains the React App component for the GiftPlanner project.
 //****************************************************************************************
@@ -38,17 +38,14 @@ export default function App() {
 		  <Route path="/profile" element={<PrivateRoute element={<Profile />} />} />
 		  <Route path="/settings" element={<PrivateRoute element={<Settings />} />} />
 		  <Route path="/import" element={<PrivateRoute element={<ImportExport />} />} />
-		  
-		  {/* Person Flow Routes. */}
-		  <Route path="/person/:id" element={<PersonDetail />} />
-		  <Route path="/person/:id/edit" element={<EditPerson />} />
+		  <Route path="/person/:id" element={<PrivateRoute element={<PersonDetail />} />} />
+		  <Route path="/person/:id/edit" element={<PrivateRoute element={<EditPerson />} />} />
 
           {/* Fallback Route. */}
 		  <Route
 		    path="*"
 			element={
 				<section className="not-found">
-				  <span className="not-found-eyebrow">404 · Page not found</span>
 				  <h1>This page is not here.</h1>
 				  <p>The page you're looking for may have moved or no longer exists.</p>
 				</section>

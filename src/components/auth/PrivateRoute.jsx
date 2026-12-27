@@ -1,6 +1,6 @@
 //****************************************************************************************
 // Filename: PrivateRoute.jsx
-// Date: 5 December 2026
+// Date: 26 December 2026
 // Author: Kyle McColgan
 // Description: This file contains the PrivateRoute component for the GiftPlanner project.
 //****************************************************************************************
@@ -9,7 +9,7 @@ import { Navigate } from "react-router-dom";
 import useAuth from "../../hooks/useAuth";
 
 // PrivateRoute Component
-const PrivateRoute = ({ element }) => {
+export default function PrivateRoute({ element }) {
 	const authorized = useAuth();
 	
 	if (authorized === null)
@@ -24,5 +24,3 @@ const PrivateRoute = ({ element }) => {
 	
     return authorized ? element : <Navigate to="/login" replace />;
 };
-
-export default PrivateRoute;

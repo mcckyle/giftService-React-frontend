@@ -1,6 +1,6 @@
 //****************************************************************************************
 // Filename: Header.jsx
-// Date: 17 December 2026
+// Date: 26 December 2026
 // Author: Kyle McColgan
 // Description: This file contains the Header component for the GiftPlanner project.
 //****************************************************************************************
@@ -10,21 +10,28 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { AuthContext } from '../../context/AuthContext';
 import "./Header.css";  // Import the CSS file here.
 
-const Header = () => {
+export default function Header() {
   const { user, logout } = useContext(AuthContext);
   const [menuOpen, setMenuOpen] = useState(false);
   const avatarRef = useRef(null);
   const menuButtonRef = useRef(null);
   const navigate = useNavigate();
   
-  async function handleLogout(){
+  //Close the account menu.
+  function closeMenu()
+  {
 	  setMenuOpen(false);
+  }
+  
+  //Handle account logout.
+  async function handleLogout(){
+	  closeMenu();
 	  await logout(); //Call global logout logic.
 	  //Redirect AFTER logout state is fully cleared.
 	  navigate("/login", { replace: true }); 
   };
   
-  //Close dropdown menu on outside click listener.
+  //Handle outside clicks and Escape.
   useEffect(() => {
 	  if (!menuOpen)
 	  {
@@ -33,13 +40,13 @@ const Header = () => {
 	  function handlePointerDown(event){
 		  if ((avatarRef.current) && (!avatarRef.current.contains(event.target)))
 		  {
-			  setMenuOpen(false);
+			  closeMenu();
 		  }
 	  }
 	  function handleKeyDown(event){
 		  if (event.key === "Escape")
 		  {
-			  setMenuOpen(false);
+			  closeMenu();
 			  menuButtonRef.current?.focus();
 		  }
 	  }
@@ -51,17 +58,19 @@ const Header = () => {
 	  };
   }, [menuOpen]);
   
-  function closeMenu()
-  {
-	  setMenuOpen(false);
-  }
+  const avatarInitial = user?.username?.trim().charAt(0).toUpperCase() || "?";
   
   return (
 	  <header className="header">
 		<div className="header-inner">
 		
 		  {/* Left Logo. */}
-		  <Link to="/" className="logo" aria-label="Gift Planner home">
+		  <Link
+		    to="/"
+			className="logo"
+			aria-label="Gift Planner home"
+			onClick={closeMenu}
+		  >
 		    Gift Planner
 		  </Link>
 		
@@ -94,31 +103,29 @@ const Header = () => {
 			  ref={menuButtonRef}
 			  className="avatar-button"
 			  type="button"
-			  aria-label="Open account menu"
-			  aria-haspopup="menu"
+			  aria-label="Account options"
 			  aria-expanded={menuOpen}
-			  aria-controls="account-menu"
+			  aria-controls={menuOpen ? "account-menu" : undefined}
 		      onClick={() => setMenuOpen((open) => ! open)}
 			>
 			  <span className="avatar" aria-hidden="true">
-			    {user.username?.charAt(0).toUpperCase() || "?"}
+			    {avatarInitial}
 			  </span>
 			</button>
 			{menuOpen && (
 			  <div
-			    className="menu open"
+			    className="account-menu"
 				id="account-menu"
-				role="menu"
-				aria-label="Account menu"
+				aria-label="Account options"
 			  >
-			    <Link to="/profile" className="menu-item" role="menuitem" onClick={closeMenu}>
+			    <Link to="/profile" className="menu-item" onClick={closeMenu}>
 				  Profile
 				</Link>
-				<Link to="/settings" className="menu-item" role="menuitem" onClick={closeMenu}>
+				<Link to="/settings" className="menu-item" onClick={closeMenu}>
 				  Settings
 				</Link>
-				<div className="menu-divider" />
-				<button className="menu-item danger" type="button" role="menuitem" onClick={handleLogout}>
+				<div className="menu-divider" aria-hidden="true" />
+				<button className="menu-item danger" type="button" onClick={handleLogout}>
 				  Log out
 				</button>
 			  </div>
@@ -135,5 +142,3 @@ const Header = () => {
 	</header>
   );
 };
-
-export default Header;
