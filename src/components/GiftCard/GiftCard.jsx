@@ -1,6 +1,6 @@
 //****************************************************************************************
 // Filename: GiftCard.jsx
-// Date: 19 December 2026
+// Date: 26 December 2026
 // Author: Kyle McColgan
 // Description: This file contains the GiftCard component for the GiftPlanner project.
 //****************************************************************************************
@@ -20,7 +20,7 @@ export default function GiftCard({ gift, onUpdated, onDeleted }) {
 	   
 	return (
 	  <>
-	    <article className={`gift-card ${gift.purchased ? "is-purchased" : ""}`}>
+	    <article className={`gift-card ${gift.purchased ? " is-purchased" : ""}`}>
 		  <header className="gift-card-header">
 		    <div className="gift-card-heading">
 				<h3 className="gift-title">{gift.title}</h3>
@@ -51,6 +51,7 @@ export default function GiftCard({ gift, onUpdated, onDeleted }) {
 			  target="_blank"
 			  rel="noopener noreferrer"
 			  className="gift-link"
+			  aria-label={`View ${gift.title} in a new tab`}
 			>
 			  View gift
 			  <span aria-hidden="true"> ↗</span> 

@@ -1,11 +1,11 @@
 //****************************************************************************************
 // Filename: PersonDetail.jsx
-// Date: 19 December 2026
+// Date: 26 December 2026
 // Author: Kyle McColgan
 // Description: This file contains the PersonDetail component for the GiftPlanner project.
 //****************************************************************************************
 
-import { useEffect, useState, useContext, useCallback } from "react";
+import { useEffect, useState, useContext, useCallback, useRef } from "react";
 import { useParams } from "react-router-dom";
 import Layout from "../../components/Layout/Layout.jsx";
 import GiftCard from "../../components/GiftCard/GiftCard.jsx";
@@ -20,61 +20,44 @@ export default function PersonDetail() {
 	const [gifts, setGifts] = useState([]);
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState("");
+	const requestRef = useRef(0);
 	
 	const loadGifts = useCallback(async () => {
+		const requestId = ++requestRef.current;
 		setLoading(true);
 		setError("");
 		
 		try
 		{
 			const data = await getGifts(id, accessToken);
-			setGifts(data || []);
+			
+			if (requestId === requestRef.current)
+			{
+				setGifts(data || []);
+			}
 		}
 		catch
 		{
-			setError("Your gift ideas could not be loaded! Please try again.");
+			if (requestId === requestRef.current)
+			{
+				setError("Your gift ideas could not be loaded! Please try again.");
+			}
 		}
 		finally
 		{
-			setLoading(false);
+			if (requestId === requestRef.current)
+			{
+				setLoading(false);
+			}
 		}
 	}, [id, accessToken]);
 
 	useEffect(() => {
-		let active = true;
-		async function fetchGifts() {
-			setLoading(true);
-			setError("");
-			
-			try
-			{
-				const data = await getGifts(id, accessToken);
-				
-				if (active)
-				{
-					setGifts(data || []);
-				}
-			}
-			catch
-			{
-				if (active)
-				{
-					setError("Your gift ideas could not be loaded! Please try again.");
-				}
-			}
-			finally
-			{
-				if (active)
-				{
-					setLoading(false);
-				}
-			}
-		}
-		fetchGifts();
+		loadGifts();
 		return () => {
-			active = false;
+			requestRef.current += 1;
 		};
-	}, [id, accessToken]);
+	}, [loadGifts]);
 	
 	function handleAdded(gift) {
 		setGifts((current) => [...current, gift]);
@@ -96,7 +79,6 @@ export default function PersonDetail() {
 	  <Layout>
 	    <header className="person-detail-header">
 		  <div className="person-detail-heading">
-		    <span className="person-detail-eyebrow">Thoughtful Gifting</span>
 		    <h1 className="person-detail-title">Gift Ideas</h1>
 			<p className="person-detail-subtitle">
 			  Save little thoughts as they come to mind. Even the simplest
@@ -126,7 +108,7 @@ export default function PersonDetail() {
 		    <span className="person-detail-empty-icon" aria-hidden="true">
 			  ✦
 			</span>
-		    <h2>A little inspiration goes a long way.</h2>
+		    <h2>Every great gift starts with an idea.</h2>
 			<p>
 			  Start with a single thought or reminder. You can always
 			  add more as inspiration strikes.

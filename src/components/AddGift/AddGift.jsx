@@ -1,6 +1,6 @@
 //****************************************************************************************
 // Filename: AddGift.jsx
-// Date: 16 December 2026
+// Date: 26 December 2026
 // Author: Kyle McColgan
 // Description: This file contains the gift adding component for the GiftPlanner project.
 //****************************************************************************************
@@ -35,7 +35,7 @@ export default function AddGift({ personId, onAdded }) {
 		}
 		catch
 		{
-			setError("Could not add this gift idea. Please try again.");
+			setError("Could not add this gift idea! Please try again.");
 		}
 		finally
 		{

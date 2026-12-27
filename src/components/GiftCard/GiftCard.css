@@ -3,22 +3,18 @@
 .gift-card {
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-sm);
+	gap: var(--space-md);
 	min-width: 0;
 	padding: var(--space-lg);
-	background: var(--color-surface);
+	
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius-lg);
-	box-shadow: var(--shadow-sm);
+	background: var(--color-surface);
 	
 	transition: border-color var(--transition-fast),
-	            box-shadow var(--transition-fast);
+	            background var(--transition-fast);
 }
-
-.gift-card:hover {
-	border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
-	box-shadow: var(--shadow-md);
-}
+.gift-card:hover { border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border)); }
 .gift-card.is-purchased { background: var(--color-surface-subtle); }
 
 .gift-card-header {
@@ -40,7 +36,7 @@
 	color: var(--color-text);
 	font-size: var(--font-large);
 	font-weight: 600;
-	line-height: 1.35;
+	line-height: 1.4;
 	overflow-wrap: anywhere;
 }
 .gift-card.is-purchased .gift-title {
@@ -55,22 +51,30 @@
 }
 
 .gift-edit-btn {
-	flex: 0 0 auto;
+	flex-shrink: 0;
 	padding: var(--space-xs) var(--space-sm);
-	background: transparent;
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius-sm);
+	background: transparent;
 	color: var(--color-text-muted);
+	font: inherit;
 	font-size: var(--font-small);
 	font-weight: 600;
 	cursor: pointer;
 	
-	transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+	transition: border-color var(--transition-fast),
+                background var(--transition-fast),
+				color var(--transition-fast);
 }
 .gift-edit-btn:hover {
-	background: var(--color-surface-subtle);
 	border-color: var(--color-primary);
+	background: var(--color-surface-subtle);
 	color: var(--color-primary);
+}
+.gift-edit-btn:focus-visible,
+.gift-link:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
 }
 
 .gift-price {
@@ -96,5 +100,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.gift-card, .gift-edit-btn, .gift-link { transition: none; }
+	.gift-edit-btn, .gift-link { transition: none; }
 }

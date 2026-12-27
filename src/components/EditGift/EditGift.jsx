@@ -1,6 +1,6 @@
 //****************************************************************************************
 // Filename: EditGift.jsx
-// Date: 19 December 2026
+// Date: 26 December 2026
 // Author: Kyle McColgan
 // Description: This file contains the gift editing component for the GiftPlanner project.
 //****************************************************************************************
@@ -32,9 +32,10 @@ export default function EditGift({ gift, onClose, onUpdated, onDeleted }) {
 			if ((event.key === "Escape") && (!busy))
 			{
 				onClose();
+				return;
 			}
 			
-			if ((event.key !== "Tab") && (!modalRef.current))
+			if ((event.key !== "Tab") || (!modalRef.current))
 			{
 				return;
 			}
@@ -45,6 +46,7 @@ export default function EditGift({ gift, onClose, onUpdated, onDeleted }) {
 			
 			if (!focusable.length)
 			{
+				event.preventDefault();
 				return;
 			}
 			
@@ -106,7 +108,7 @@ export default function EditGift({ gift, onClose, onUpdated, onDeleted }) {
 		}
 		catch
 		{
-			setError("Could not save your changes. Please try again.");
+			setError("Could not save your changes! Please try again.");
 		}
 		finally
 		{
@@ -139,7 +141,7 @@ export default function EditGift({ gift, onClose, onUpdated, onDeleted }) {
 		}
 		catch (error)
 		{
-			setError("Could not delete this gift. Please try again.");
+			setError("Could not delete this gift! Please try again.");
 		}
 		finally
 		{
@@ -167,10 +169,9 @@ export default function EditGift({ gift, onClose, onUpdated, onDeleted }) {
 		  aria-describedby="edit-gift-description"
 		>
 		  <header className="edit-gift-header">
-		    <span className="edit-gift-eyebrow">Gift Details</span>
 		    <h2 className="edit-gift-title" id="edit-gift-title">Edit Gift</h2>
 			<p className="edit-gift-subtitle" id="edit-gift-description">
-			  Update details or mark this gift as purchased.
+			  Update the details of this gift idea.
 			</p>
 		  </header>
 		  
@@ -182,6 +183,7 @@ export default function EditGift({ gift, onClose, onUpdated, onDeleted }) {
 			  type="text"
 			  value={title}
 			  onChange={(event) => setTitle(event.target.value)}
+			  autoComplete="off"
 			  maxLength={200}
 			  required
 			/>
@@ -211,13 +213,14 @@ export default function EditGift({ gift, onClose, onUpdated, onDeleted }) {
 		  </div>
 		  
 		  <div className="edit-gift-field">
-		    <label htmlFor="edit-gift-url">Link</label>
+		    <label htmlFor="edit-gift-url">Gift link</label>
 			  <input
 			    id="edit-gift-url"
 				type="url"
 			    value={url}
 				onChange={(event) => setUrl(event.target.value)}
 				placeholder="https://"
+				autoComplete="url"
 			  />
 		  </div>
 		  
